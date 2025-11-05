@@ -2,6 +2,7 @@ import csv
 import random
 import string
 import tempfile
+import os
 
 import pytest
 
@@ -41,16 +42,18 @@ def test_extract_companies_from_csv(create_temp_csv):
     assert extracted_companies == companies
 
 
-def test_(create_temp_csv):
-    rows = []
-    headers = [["company_name", "stock_code", "timestamp", "value"]]
-    companies = [(get_random_string(10), get_random_string(4)) for _ in range(10)]
-    companies_rows = [[company[0], company[1], None, None] for company in companies]
-
-    rows.extend(headers)
-    rows.extend(companies_rows)
-    csv_file_path = create_temp_csv(rows)
+def test_create_output_csv(create_temp_csv):
+    data = [
+        {'company_name': 'Company1', 'stock_code': 'COM', 'timestamp': '2025-02-03T01:02:22', "value": 21},
+        {'company_name': 'Company2', 'stock_code': 'COM2', 'timestamp': '2025-02-03T01:02:22', "value": 22},
+        {'company_name': 'Company3', 'stock_code': 'COM3', 'timestamp': '2025-02-03T01:02:22', "value": 119}
+    ]
 
     parser = CSVParser()
-    extracted_companies = parser.extract_companies(path=csv_file_path)
-    assert extracted_companies == companies
+    csv_file_path = parser.create_output_csv(data, "csv_output.csv")
+    assert os.path.isfile(csv_file_path)
+
+    with open(csv_file_path) as csv_file:
+        lines = csv_file.readlines()
+        for line in lines:
+            print(line)

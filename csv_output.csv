@@ -1,0 +1,4 @@
+company_name,stock_code,timestamp,value
+Company1,COM,2025-02-03T01:02:22,21
+Company2,COM2,2025-02-03T01:02:22,22
+Company3,COM3,2025-02-03T01:02:22,119
