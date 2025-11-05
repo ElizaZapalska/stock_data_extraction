@@ -1,13 +1,13 @@
 import datetime
 
-from stock_values_collector import StockValuesCollector
+from stock_data_extraction.stock_values_collector import StockValuesCollector
 
 
 def test_get_stock_values():
     stock_values_collector = StockValuesCollector()
     company_name = "Company1"
     stock_code = "COM"
-    values = stock_values_collector.get_stock_values(
+    values = stock_values_collector.get_stock_values_for_company(
         company_name=company_name, stock_code=stock_code
     )
     assert company_name == values["company_name"]
