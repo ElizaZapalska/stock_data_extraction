@@ -1,6 +1,7 @@
 import csv
 import os
 
+
 class CSVParser:
     def __init__(self):
         pass
@@ -22,7 +23,7 @@ class CSVParser:
 
     def create_output_csv(self, data, file_name):
         fieldnames = ["company_name", "stock_code", "timestamp", "value"]
-        with open(file_name, 'w') as csv_file:
+        with open(file_name, "w") as csv_file:
             csv_writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
             csv_writer.writeheader()
             for row in data:

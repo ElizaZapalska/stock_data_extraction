@@ -12,10 +12,7 @@ class StockValuesCollector:
 
     def get_latest_stock_value(self, stock_code: str):
         timestamp: datetime = random.choice(
-            [
-                datetime(2025, 2, 3, 1, 2, 22),
-                datetime(2025, 2, 5, 4, 1, 22)
-            ]
+            [datetime(2025, 2, 3, 1, 2, 22), datetime(2025, 2, 5, 4, 1, 22)]
         )
         value = random.randint(1, 1000)
         return {timestamp.isoformat(): value}

@@ -1,8 +1,8 @@
 import csv
+import os
 import random
 import string
 import tempfile
-import os
 
 import pytest
 
@@ -44,9 +44,24 @@ def test_extract_companies_from_csv(create_temp_csv):
 
 def test_create_output_csv(create_temp_csv):
     data = [
-        {'company_name': 'Company1', 'stock_code': 'COM', 'timestamp': '2025-02-03T01:02:22', "value": 21},
-        {'company_name': 'Company2', 'stock_code': 'COM2', 'timestamp': '2025-02-03T01:02:22', "value": 22},
-        {'company_name': 'Company3', 'stock_code': 'COM3', 'timestamp': '2025-02-03T01:02:22', "value": 119}
+        {
+            "company_name": "Company1",
+            "stock_code": "COM",
+            "timestamp": "2025-02-03T01:02:22",
+            "value": 21,
+        },
+        {
+            "company_name": "Company2",
+            "stock_code": "COM2",
+            "timestamp": "2025-02-03T01:02:22",
+            "value": 22,
+        },
+        {
+            "company_name": "Company3",
+            "stock_code": "COM3",
+            "timestamp": "2025-02-03T01:02:22",
+            "value": 119,
+        },
     ]
 
     parser = CSVParser()
