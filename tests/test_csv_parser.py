@@ -29,7 +29,7 @@ def create_temp_csv():
 
 def test_extract_companies_from_csv(create_temp_csv):
     rows = []
-    headers = [["company_name", "stock_code", "timestamp", "value"]]
+    headers = [["company name", "stock code", "timestamp", "value"]]
     companies = [(get_random_string(10), get_random_string(4)) for _ in range(10)]
     companies_rows = [[company[0], company[1], None, None] for company in companies]
 
@@ -45,20 +45,20 @@ def test_extract_companies_from_csv(create_temp_csv):
 def test_create_output_csv(create_temp_csv):
     data = [
         {
-            "company_name": "Company1",
-            "stock_code": "COM",
+            "company name": "Company1",
+            "stock code": "COM",
             "timestamp": "2025-02-03T01:02:22",
             "value": 21,
         },
         {
-            "company_name": "Company2",
-            "stock_code": "COM2",
+            "company name": "Company2",
+            "stock code": "COM2",
             "timestamp": "2025-02-03T01:02:22",
             "value": 22,
         },
         {
-            "company_name": "Company3",
-            "stock_code": "COM3",
+            "company name": "Company3",
+            "stock code": "COM3",
             "timestamp": "2025-02-03T01:02:22",
             "value": 119,
         },

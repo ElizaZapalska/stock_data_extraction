@@ -8,7 +8,6 @@ def test_get_stock_values():
     values = stock_values_collector.get_stock_values_for_company(
         company_name=company_name, stock_code=stock_code
     )
-    print(values)
-    assert company_name == values["company_name"]
-    assert stock_code in values["stock_code"]
-    assert values["values"]
+    assert company_name == values["company name"]
+    assert stock_code in values["stock code"]
+    assert values["value"]
