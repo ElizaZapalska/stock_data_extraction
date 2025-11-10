@@ -18,6 +18,7 @@ class LSEValuesCollector(StockValuesCollector):
             timestamp_string = self._get_last_close_date_from_attrs(company_attrs)
             value = self._get_lastprice_from_attrs(company_attrs)
         except ConnectionError as exc:
+            # TODO: logging module should be used
             print(f"Cannot get stock value for stock code: {stock_code}. {exc}")
             return {}
 
@@ -27,15 +28,18 @@ class LSEValuesCollector(StockValuesCollector):
         response = self._send_request_for_company(stock_code)
         return self._parse_response(response.text)
 
-    def _get_lastprice_from_attrs(self, company_attrs):
+    @staticmethod
+    def _get_lastprice_from_attrs(company_attrs):
         if "lastprice" not in company_attrs:
             raise KeyError("Missing 'lastprice' in response")
         return company_attrs.get("lastprice")
 
-    def _get_last_close_date_from_attrs(self, company_attrs) -> str:
+    @staticmethod
+    def _get_last_close_date_from_attrs(company_attrs) -> str:
         if "lastclosedate" not in company_attrs:
-            raise KeyError("Missing 'lastclose' in response")
+            raise KeyError("Missing 'lastclosedate' in response")
         return company_attrs.get("lastclosedate")
+
 
     def _send_request_for_company(self, stock_code: str) -> requests.Response:
         company_url = parse.urljoin(LSEValuesCollector.BASE_URL, stock_code)
@@ -46,7 +50,8 @@ class LSEValuesCollector(StockValuesCollector):
             )
         return response
 
-    def _parse_response(self, response_text):
+    @staticmethod
+    def _parse_response(response_text):
         try:
             return json.loads(response_text)
         except json.JSONDecodeError:
