@@ -2,6 +2,9 @@
 
 Lightweight command-line tool to fetch the latest stock prices from the London Stock Exchange (LSE) for a list of instrument codes supplied in a CSV file, and to write the results to a CSV.
 
+If you want to check how the program was created step by step, check:
+https://github.com/ElizaZapalska/stock_data_extraction
+
 ## Key points
 - Queries LSE data for each instrument code and returns the most recent timestamp and price.
 - Designed for simple automation and integration in scripts or pipelines.
