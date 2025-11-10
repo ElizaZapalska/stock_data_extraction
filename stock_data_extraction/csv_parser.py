@@ -13,7 +13,7 @@ class CSVParser:
         with open(self._csv_file_path) as csv_file:
             csv_reader = csv.DictReader(csv_file)
             headers = csv_reader.fieldnames
-            if not "company name" or not "stock code" in headers:
+            if "company name" not in headers or "stock code" not in headers:
                 raise ValueError(f"The provided csv has an incorrect fields: {headers}")
 
             for row in csv_reader:
@@ -28,7 +28,10 @@ class CSVParser:
         return companies
 
     def create_output_csv(self, stock_data: list) -> PathLike:
-        fieldnames = ["company name", "stock code", "timestamp", "value"]
+        if not stock_data:
+            raise ValueError("No data provided to write CSV")
+
+        fieldnames = stock_data[0].keys()
         with open(self._csv_file_path, "w") as csv_file:
             csv_writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
             csv_writer.writeheader()

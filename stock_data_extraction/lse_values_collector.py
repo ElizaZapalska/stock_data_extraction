@@ -8,11 +8,10 @@ from stock_data_extraction.stock_values_collector import StockValuesCollector
 
 
 class LSEValuesCollector(StockValuesCollector):
+    BASE_URL = "https://api.londonstockexchange.com/api/gw/lse/instruments/alldata/"
+
     def __init__(self):
         super().__init__()
-        self.search_url = (
-            "https://api.londonstockexchange.com/api/gw/lse/instruments/alldata/"
-        )
 
     def get_stock_values_for_company(self, company: CompanyStock) -> dict:
         stock_code = company.stock_code
@@ -44,7 +43,7 @@ class LSEValuesCollector(StockValuesCollector):
         return company_attrs.get("lastclosedate")
 
     def _send_request_for_company(self, stock_code: str):
-        company_url = parse.urljoin(self.search_url, stock_code)
+        company_url = parse.urljoin(LSEValuesCollector.BASE_URL, stock_code)
         return requests.get(company_url)
 
     def _parse_response(self, response_text):
