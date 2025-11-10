@@ -79,3 +79,17 @@ def test_create_output_csv(create_temp_csv):
         lines = csv_file.readlines()
         for line in lines:
             print(line)
+
+
+def test_extract_companies_missing_fields():
+    """Ensure it raises ValueError when required columns are missing."""
+    bad_csv = Path(tempfile.NamedTemporaryFile().name)
+    with open(bad_csv, "w", newline="") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=["timestamp", "value"])
+        writer.writeheader()
+        writer.writerow({"timestamp": "2025-11-10", "value": 200})
+
+    parser = CSVParser(bad_csv)
+
+    with pytest.raises(ValueError, match="incorrect fields"):
+        parser.extract_companies()
