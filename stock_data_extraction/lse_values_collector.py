@@ -3,6 +3,7 @@ from urllib import parse
 
 import requests
 
+from stock_data_extraction.company_stock import CompanyStock
 from stock_data_extraction.stock_values_collector import StockValuesCollector
 
 
@@ -13,12 +14,13 @@ class LSEValuesCollector(StockValuesCollector):
             "https://api.londonstockexchange.com/api/gw/lse/instruments/alldata/"
         )
 
-    def get_stock_values_for_company(self, company_name: str, stock_code: str) -> dict:
+    def get_stock_values_for_company(self, company: CompanyStock) -> dict:
+        stock_code = company.stock_code
         latest_stock_value = self.get_latest_stock_value(stock_code)
         timestamp = latest_stock_value["timestamp"]
         value = latest_stock_value["value"]
         return {
-            "company name": company_name,
+            "company name": company.company_name,
             "stock code": stock_code,
             "timestamp": timestamp,
             "value": value,

@@ -1,5 +1,7 @@
 import argparse
 import os
+from pathlib import Path
+
 from stock_data_extraction.csv_parser import CSVParser
 from stock_data_extraction.lse_values_collector import LSEValuesCollector
 
@@ -20,17 +22,18 @@ def parse_args():
 def main():
     args = parse_args()
     input_csv_path = args.csv_input
-    output_csv_path = "output"
-    csv_parser = CSVParser()
+    output_csv_path = Path("output")  # TODO: It shouldn't be hard-coded
+    input_csv_parser = CSVParser(input_csv_path)
+    output_csv_parser = CSVParser(output_csv_path)
+
     stock_data_collector = LSEValuesCollector()
-    companies = csv_parser.extract_companies(input_csv_path)
+    companies = input_csv_parser.extract_companies()
     all_stock_data = []
     for company in companies:
-        print(company)
-        stock_value = stock_data_collector.get_stock_values_for_company(*company)
+        stock_value = stock_data_collector.get_stock_values_for_company(company)
         all_stock_data.append(stock_value)
 
-    csv_parser.create_output_csv(all_stock_data, "new_output")
+    output_csv_parser.create_output_csv(all_stock_data)
 
 
 if __name__ == "__main__":

@@ -3,9 +3,11 @@ import os
 import random
 import string
 import tempfile
+from pathlib import Path
 
 import pytest
 
+from stock_data_extraction.company_stock import CompanyStock
 from stock_data_extraction.csv_parser import CSVParser
 
 
@@ -30,15 +32,20 @@ def create_temp_csv():
 def test_extract_companies_from_csv(create_temp_csv):
     rows = []
     headers = [["company name", "stock code", "timestamp", "value"]]
-    companies = [(get_random_string(10), get_random_string(4)) for _ in range(10)]
-    companies_rows = [[company[0], company[1], None, None] for company in companies]
+    companies = [
+        CompanyStock(get_random_string(10), get_random_string(4), {"": ""})
+        for _ in range(10)
+    ]
+    companies_rows = [
+        [company.company_name, company.stock_code, None, None] for company in companies
+    ]
 
     rows.extend(headers)
     rows.extend(companies_rows)
-    csv_file_path = create_temp_csv(rows)
+    csv_file_path = Path(create_temp_csv(rows))
 
-    parser = CSVParser()
-    extracted_companies = parser.extract_companies(path=csv_file_path)
+    parser = CSVParser(csv_file_path)
+    extracted_companies = parser.extract_companies()
     assert extracted_companies == companies
 
 
@@ -64,8 +71,8 @@ def test_create_output_csv(create_temp_csv):
         },
     ]
 
-    parser = CSVParser()
-    csv_file_path = parser.create_output_csv(data, "csv_output.csv")
+    parser = CSVParser(Path("csv_output.csv"))
+    csv_file_path = parser.create_output_csv(data)
     assert os.path.isfile(csv_file_path)
 
     with open(csv_file_path) as csv_file:

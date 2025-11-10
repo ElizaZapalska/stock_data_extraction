@@ -1,14 +1,16 @@
 import csv
-import os
+from os import PathLike
+
+from stock_data_extraction.company_stock import CompanyStock
 
 
 class CSVParser:
-    def __init__(self):
-        pass
+    def __init__(self, csv_file: PathLike) -> None:
+        self._csv_file_path = csv_file
 
-    def extract_companies(self, path):
+    def extract_companies(self) -> list[CompanyStock]:
         companies = []
-        with open(path) as csv_file:
+        with open(self._csv_file_path) as csv_file:
             csv_reader = csv.DictReader(csv_file)
             headers = csv_reader.fieldnames
             if not "company name" or not "stock code" in headers:
@@ -17,15 +19,19 @@ class CSVParser:
             for row in csv_reader:
                 company_name = row["company name"]
                 stock_code = row["stock code"]
-                companies.append((company_name, stock_code))
+                timestamp = row["timestamp"]
+                value = row["value"]
+
+                company = CompanyStock(company_name, stock_code, {timestamp: value})
+                companies.append(company)
 
         return companies
 
-    def create_output_csv(self, data, file_name):
+    def create_output_csv(self, stock_data: list) -> PathLike:
         fieldnames = ["company name", "stock code", "timestamp", "value"]
-        with open(file_name, "w") as csv_file:
+        with open(self._csv_file_path, "w") as csv_file:
             csv_writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
             csv_writer.writeheader()
-            for row in data:
+            for row in stock_data:
                 csv_writer.writerow(row)
-        return file_name
+        return self._csv_file_path
