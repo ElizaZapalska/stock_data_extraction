@@ -13,9 +13,13 @@ class LSEValuesCollector(StockValuesCollector):
         super().__init__()
 
     def get_latest_stock_value(self, stock_code: str):
-        company_attrs = self._get_company_attrs(stock_code)
-        timestamp_string = self._get_last_close_date_from_attrs(company_attrs)
-        value = self._get_lastprice_from_attrs(company_attrs)
+        try:
+            company_attrs = self._get_company_attrs(stock_code)
+            timestamp_string = self._get_last_close_date_from_attrs(company_attrs)
+            value = self._get_lastprice_from_attrs(company_attrs)
+        except ConnectionError as exc:
+            print(f"Cannot get stock value for stock code: {stock_code}. {exc}")
+            return {}
 
         return {timestamp_string: value}
 
@@ -25,19 +29,19 @@ class LSEValuesCollector(StockValuesCollector):
 
     def _get_lastprice_from_attrs(self, company_attrs):
         if "lastprice" not in company_attrs:
-            print("Missing 'lastprice' in response")
+            raise KeyError("Missing 'lastprice' in response")
         return company_attrs.get("lastprice")
 
     def _get_last_close_date_from_attrs(self, company_attrs) -> str:
         if "lastclosedate" not in company_attrs:
-            print("Missing 'lastclose' in response")
+            raise KeyError("Missing 'lastclose' in response")
         return company_attrs.get("lastclosedate")
 
     def _send_request_for_company(self, stock_code: str) -> requests.Response:
         company_url = parse.urljoin(LSEValuesCollector.BASE_URL, stock_code)
         response = requests.get(company_url)
         if not response.ok:
-            print(
+            raise ConnectionError(
                 f"Failed to fetch data for {stock_code}: {response.status_code} {response.text}"
             )
         return response

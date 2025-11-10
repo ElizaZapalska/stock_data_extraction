@@ -2,7 +2,6 @@ import datetime
 import random
 from datetime import datetime
 
-from stock_data_extraction.company_stock import CompanyStock
 from stock_data_extraction.stock_values_collector import StockValuesCollector
 
 

@@ -5,6 +5,8 @@ from stock_data_extraction.company_stock import CompanyStock
 
 
 class CSVParser:
+    REQUIRED_FIELDS = ["company name", "stock code", "timestamp", "value"]
+
     def __init__(self, csv_file: PathLike) -> None:
         self._csv_file_path = csv_file
 
@@ -14,8 +16,9 @@ class CSVParser:
             csv_reader = csv.DictReader(csv_file)
             headers = csv_reader.fieldnames
 
-            if "stock code" not in headers:
-                raise ValueError(f"The provided csv has an incorrect fields: {headers}")
+            missing = [field for field in self.REQUIRED_FIELDS if field not in headers]
+            if missing:
+                raise ValueError(f"The provided csv has an incorrect fields: {missing}")
 
             for row in csv_reader:
                 company_name = row["company name"]
@@ -30,7 +33,7 @@ class CSVParser:
 
     def create_output_csv(self, stock_data: list[dict]) -> PathLike:
         if not stock_data:
-            raise ValueError("No data provided to write CSV")
+            raise ValueError("No data provided to create CSV output.")
 
         fieldnames = stock_data[0].keys()
         with open(self._csv_file_path, "w") as csv_file:
